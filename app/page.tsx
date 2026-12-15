@@ -89,10 +89,7 @@ export default function Home() {
           Saltar al contenido
         </a>
         <div className="wrap flex h-20 items-center justify-between gap-6">
-          <span className="flex items-center gap-3 text-xl font-extrabold tracking-tight [font-stretch:80%]">
-            <Image src={`${BASE}/icon.svg`} alt="" width={36} height={36} className="rounded-lg" />
-            Impostor
-          </span>
+          <span className="text-2xl font-extrabold tracking-tight [font-stretch:80%]">Impostor</span>
           <nav aria-label="Secciones" className="flex items-center gap-8">
             <a href="#como-se-juega" className="m-link m-link--bare hidden py-3 text-chalk hover:text-paper lg:inline">
               Cómo se juega
@@ -112,7 +109,7 @@ export default function Home() {
 
       <main id="contenido">
         <section className="hero relative flex min-h-[100svh] items-center pb-8 pt-20 lg:pb-16 lg:pt-28" data-enter aria-labelledby="hero-h">
-          <div className="wrap grid items-center gap-6 lg:grid-cols-12 lg:gap-6">
+          <div className="wrap grid items-start gap-6 lg:grid-cols-12 lg:gap-6">
             <div className="hero-text flex flex-col items-start gap-5 sm:gap-7 lg:col-span-6">
               <h1
                 id="hero-h"
@@ -141,7 +138,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div data-enter-media className="flex gap-5 lg:col-span-6 lg:col-start-7">
+            <div className="hero__media flex gap-5 lg:col-span-6 lg:col-start-7">
               <Phone
                 shot="pass"
                 preload
@@ -246,44 +243,39 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="closing flex min-h-[100svh] flex-col pt-24 lg:pt-[120px]" aria-labelledby="cierre-h">
-        <div className="wrap grid flex-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="flex flex-col items-start gap-7 lg:col-span-6">
-            <h2
-              id="cierre-h"
-              className="max-w-[14ch] text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:80%] sm:text-7xl"
-            >
-              Impostor abre en el navegador del celu
-            </h2>
-            <p className="max-w-[34rem] text-lg text-paper/75 sm:text-xl">
-              Sin cuenta y sin descarga: lo abrís, cargás los nombres y pasás el celu.
-            </p>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <a href={GAME_URL} className="btn btn--primary">
-                Jugar ahora
-              </a>
-              <a href={REPO_URL} className="btn btn--secondary">
-                Ver el código
-              </a>
+      <footer className="closing flex min-h-[100svh] flex-col pb-6 pt-24 lg:pb-[72px] lg:pt-[120px]" aria-labelledby="cierre-h">
+        <div className="wrap flex flex-1 flex-col">
+          <div className="grid flex-1 items-start gap-12 lg:grid-cols-12 lg:gap-6">
+            <div className="flex flex-col items-start gap-7 lg:col-span-6">
+              <h2
+                id="cierre-h"
+                className="max-w-[14ch] text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:80%] sm:text-7xl"
+              >
+                Impostor abre en el navegador del celu
+              </h2>
+              <p className="max-w-[34rem] text-lg text-paper/75 sm:text-xl">
+                Sin cuenta y sin descarga: lo abrís, cargás los nombres y pasás el celu.
+              </p>
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <a href={GAME_URL} className="btn btn--primary">
+                  Jugar ahora
+                </a>
+                <a href={REPO_URL} className="btn btn--secondary">
+                  Ver el código
+                </a>
+              </div>
             </div>
+            <Image
+              src={`${BASE}/icon.svg`}
+              alt=""
+              width={512}
+              height={512}
+              className="hidden w-full rounded-[3rem] lg:col-span-6 lg:col-start-7 lg:block"
+            />
           </div>
-          <Image
-            src={`${BASE}/icon.svg`}
-            alt=""
-            width={512}
-            height={512}
-            className="hidden w-full max-w-[360px] rounded-[3rem] lg:col-span-6 lg:col-start-7 lg:block"
-          />
-        </div>
-        <div className="footer wrap mt-16 flex flex-col gap-x-8 gap-y-2 border-t border-line py-8 text-paper/75 sm:flex-row sm:items-center">
-          <p>Proyecto de portfolio de Lorenzo Graizzaro.</p>
-          <ul>
-            <li>
-              <a href={PORTFOLIO_URL} className="inline-block py-3 text-paper">
-                Ver el portfolio
-              </a>
-            </li>
-          </ul>
+          <p className="footer mt-8 border-t border-line pt-4 text-paper/75">
+            Proyecto de portfolio de Lorenzo Graizzaro. <a href={PORTFOLIO_URL}>Ver el portfolio</a>
+          </p>
         </div>
       </footer>
     </>
