@@ -33,14 +33,15 @@ html {
 }
 
 @layer components {
-  /* One page width and one gutter, so every section shares its left and right edges. */
+  /* One page width and one gutter, so every section shares its left and right edges.
+     The box itself is the content (no padding), so its edges are the page's two lines. */
   .wrap {
-    @apply relative z-[1] mx-auto w-full max-w-[1200px] px-5 sm:px-12;
+    @apply relative z-[1] mx-auto w-[min(1200px,calc(100%-40px))] sm:w-[min(1200px,calc(100%-96px))];
   }
 
   /* One section per screen at desktop; on a phone a section grows with what it holds. */
   .section {
-    @apply relative flex min-h-[100lvh] flex-col pb-12 pt-24 lg:min-h-[100svh] lg:pb-24 lg:pt-[120px];
+    @apply relative flex min-h-[100lvh] flex-col pb-12 pt-24 lg:min-h-[100svh] lg:pb-20 lg:pt-[120px];
   }
 
   /* The game's button pair: paper on night for the main action, an outline for the rest.

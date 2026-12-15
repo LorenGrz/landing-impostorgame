@@ -65,43 +65,42 @@ const GALLERY = [
     alt: 'Selector de impostores en Al azar: nadie sabe cuántos hay, entre 1 y 2.',
   },
   {
+    shot: 'similar',
+    alt: 'Carta de Jugador 4, uno de los impostores, con la pista Parecida: ve la palabra Ushuaia y no sabe que es impostor.',
+  },
+  {
     shot: 'running',
-    alt: 'Debate en curso: empieza Jugador 4 y el timer marca 2:55.',
+    alt: 'Debate en curso: empieza Jugador 2 y el timer marca 2:55.',
   },
   {
     shot: 'reveal2',
-    alt: 'Revelación con dos impostores, Jugador 1 y Jugador 6: la palabra era Windows y la de ellos, Linux.',
-  },
-  {
-    shot: 'install',
-    alt: 'Final del setup: 3 minutos para debatir, el interruptor de sonido y vibración y el botón Instalar como app.',
+    alt: 'Revelación con dos impostores, Jugador 1 y Jugador 4: la palabra era El Calafate y la de ellos, Ushuaia.',
   },
 ];
 
 export default function Home() {
   return (
     <>
-      <a
-        href="#contenido"
-        className="sr-only z-50 rounded-xl bg-paper px-4 py-3 font-semibold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
-        Saltar al contenido
-      </a>
-
-      <header className="absolute inset-x-0 top-0 z-20">
+      <header className="nav absolute inset-x-0 top-0 z-20">
+        <a
+          href="#contenido"
+          className="sr-only z-50 rounded-xl bg-paper px-4 py-3 font-semibold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Saltar al contenido
+        </a>
         <div className="wrap flex h-20 items-center justify-between gap-6">
           <span className="flex items-center gap-3 text-xl font-extrabold tracking-tight [font-stretch:80%]">
             <Image src={`${BASE}/icon.svg`} alt="" width={36} height={36} className="rounded-lg" />
             Impostor
           </span>
-          <nav aria-label="Secciones" className="hidden items-center gap-8 lg:flex">
-            <a href="#como-se-juega" className="m-link m-link--bare py-3 text-chalk hover:text-paper">
+          <nav aria-label="Secciones" className="flex items-center gap-8">
+            <a href="#como-se-juega" className="m-link m-link--bare hidden py-3 text-chalk hover:text-paper lg:inline">
               Cómo se juega
             </a>
-            <a href="#funciones" className="m-link m-link--bare py-3 text-chalk hover:text-paper">
+            <a href="#funciones" className="m-link m-link--bare hidden py-3 text-chalk hover:text-paper lg:inline">
               Funciones
             </a>
-            <a href="#capturas" className="m-link m-link--bare py-3 text-chalk hover:text-paper">
+            <a href="#capturas" className="m-link m-link--bare hidden py-3 text-chalk hover:text-paper lg:inline">
               Capturas
             </a>
             <a href={GAME_URL} className="btn btn--primary h-11 px-5 text-base">
@@ -112,16 +111,16 @@ export default function Home() {
       </header>
 
       <main id="contenido">
-        <section className="hero relative flex min-h-[100svh] items-center pb-16 pt-28" data-enter aria-labelledby="hero-h">
-          <div className="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-            <div className="flex flex-col items-start gap-7">
+        <section className="hero relative flex min-h-[100svh] items-center pb-8 pt-20 lg:pb-16 lg:pt-28" data-enter aria-labelledby="hero-h">
+          <div className="wrap grid items-center gap-6 lg:grid-cols-12 lg:gap-6">
+            <div className="hero-text flex flex-col items-start gap-5 sm:gap-7 lg:col-span-6">
               <h1
                 id="hero-h"
-                className="max-w-[12ch] text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:80%] sm:text-7xl"
+                className="max-w-[12ch] text-[2.6rem] font-extrabold leading-[0.95] tracking-tight [font-stretch:80%] sm:text-7xl"
               >
                 Impostor, juego de grupo con un solo celular
               </h1>
-              <p className="max-w-[34rem] text-lg leading-relaxed text-chalk sm:text-xl">
+              <p className="max-w-[34rem] text-base leading-relaxed text-paper/75 sm:text-xl">
                 Todos reciben la misma palabra menos el impostor. Se pasan el celu, cada uno mira su carta en secreto
                 y después debaten hasta descubrirlo.
               </p>
@@ -133,7 +132,7 @@ export default function Home() {
                   Ver cómo se juega
                 </a>
               </div>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base text-chalk">
+              <ul className="flex flex-wrap gap-x-6 gap-y-1 text-base text-chalk">
                 {FACTS.map((fact) => (
                   <li key={fact} className="flex items-center gap-2">
                     <span aria-hidden className="size-1.5 rounded-full bg-coral" />
@@ -142,12 +141,13 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div data-enter-media className="flex justify-center gap-5 lg:justify-end">
+            <div data-enter-media className="flex gap-5 lg:col-span-6 lg:col-start-7">
               <Phone
                 shot="pass"
                 preload
                 sizes="(min-width: 1024px) 260px, 60vw"
-                className="w-[60%] max-w-[260px] sm:w-[44%]"
+                className="aspect-[390/450] w-[60%] max-w-[260px] sm:aspect-auto sm:w-[44%]"
+                imgClassName="h-full object-cover object-top sm:h-auto"
                 alt="Pantalla de reparto de Impostor: Pasale el celu a Jugador 1, sobre la carta cerrada que dice Mantené apretado."
               />
               <Phone
@@ -166,22 +166,22 @@ export default function Home() {
             <h2 id="como-h" className="text-4xl font-extrabold tracking-tight [font-stretch:85%] sm:text-5xl">
               Una ronda en tres pasos
             </h2>
-            <p className="mt-4 max-w-[38rem] text-lg text-chalk">
+            <p className="mt-4 max-w-[38rem] text-lg text-paper/75">
               Alcanza con un celular y un grupo sentado en ronda.
             </p>
-            <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
+            <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
               {STEPS.map((step, i) => (
-                <li key={step.title} className="flex flex-col gap-6">
+                <li key={step.title} className="flex items-center gap-5 md:flex-col md:items-start md:gap-6">
                   <Phone
                     shot={step.shot}
                     alt={step.alt}
-                    sizes="(min-width: 768px) 200px, 70vw"
-                    className="w-[70%] max-w-[200px]"
+                    sizes="(min-width: 768px) 172px, 40vw"
+                    className="w-[40%] shrink-0 md:w-full md:max-w-[172px]"
                   />
                   <div className="flex flex-col gap-2">
                     <span className="text-base font-semibold tabular-nums text-coral">Paso {i + 1}</span>
                     <h3 className="text-2xl font-bold tracking-tight">{step.title}</h3>
-                    <p className="max-w-[22rem] text-chalk">{step.body}</p>
+                    <p className="max-w-[22rem] text-paper/75">{step.body}</p>
                   </div>
                 </li>
               ))}
@@ -190,29 +190,37 @@ export default function Home() {
         </section>
 
         <section id="funciones" className="section" aria-labelledby="funciones-h">
-          <div className="wrap grid items-start gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-            <div>
+          <div className="wrap grid items-start gap-12 lg:grid-cols-12 lg:gap-6">
+            <div className="lg:col-span-6">
               <h2 id="funciones-h" className="text-4xl font-extrabold tracking-tight [font-stretch:85%] sm:text-5xl">
                 Funciones del juego
               </h2>
-              <p className="mt-4 max-w-[38rem] text-lg text-chalk">
+              <p className="mt-4 max-w-[38rem] text-lg text-paper/75">
                 Hecho para un celular que pasa de mano en mano.
               </p>
               <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
                 {FEATURES.map((feature) => (
                   <li key={feature.title} className="flex flex-col gap-2 border-t border-line pt-5">
                     <h3 className="text-xl font-bold tracking-tight">{feature.title}</h3>
-                    <p className="text-chalk">{feature.body}</p>
+                    <p className="text-paper/75">{feature.body}</p>
                   </li>
                 ))}
               </ul>
             </div>
-            <Phone
-              shot="themes"
-              sizes="(min-width: 1024px) 280px, 70vw"
-              className="w-[70%] max-w-[280px] justify-self-center lg:justify-self-end"
-              alt="Setup de Impostor con las 15 temáticas como botones y los cuatro tipos de pista del impostor."
-            />
+            <div className="flex gap-5 lg:col-span-6 lg:col-start-7">
+              <Phone
+                shot="themes"
+                sizes="(min-width: 1024px) 260px, 45vw"
+                className="w-1/2 max-w-[260px]"
+                alt="Setup de Impostor con las 15 temáticas como botones y los cuatro tipos de pista del impostor."
+              />
+              <Phone
+                shot="install"
+                sizes="(min-width: 1024px) 260px, 45vw"
+                className="w-1/2 max-w-[260px]"
+                alt="Final del setup: 3 minutos para debatir, el interruptor de sonido y vibración y el botón Instalar como app."
+              />
+            </div>
           </div>
         </section>
 
@@ -225,15 +233,12 @@ export default function Home() {
         >
           <div className="wrap">
             <h2 id="capturas-h" className="text-4xl font-extrabold tracking-tight [font-stretch:85%] sm:text-5xl">
-              Capturas de una ronda
+              Capturas de una ronda con dos impostores
             </h2>
-            <p className="mt-4 max-w-[38rem] text-lg text-chalk">
-              Seis jugadores, dos impostores y la pista de palabra parecida.
-            </p>
-            <ul className="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-8">
+            <ul className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-6">
               {GALLERY.map((item) => (
                 <li key={item.shot}>
-                  <Phone shot={item.shot} alt={item.alt} sizes="(min-width: 768px) 250px, 45vw" className="w-full max-w-[250px]" />
+                  <Phone shot={item.shot} alt={item.alt} sizes="(min-width: 768px) 282px, 45vw" className="w-full" />
                 </li>
               ))}
             </ul>
@@ -242,26 +247,35 @@ export default function Home() {
       </main>
 
       <footer className="closing flex min-h-[100svh] flex-col pt-24 lg:pt-[120px]" aria-labelledby="cierre-h">
-        <div className="wrap flex flex-1 flex-col items-start justify-center gap-7">
-          <h2
-            id="cierre-h"
-            className="max-w-[14ch] text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:80%] sm:text-7xl"
-          >
-            Impostor abre en el navegador del celu
-          </h2>
-          <p className="max-w-[34rem] text-lg text-chalk sm:text-xl">
-            Sin cuenta y sin descarga: lo abrís, cargás los nombres y pasás el celu.
-          </p>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <a href={GAME_URL} className="btn btn--primary">
-              Jugar ahora
-            </a>
-            <a href={REPO_URL} className="btn btn--secondary">
-              Ver el código
-            </a>
+        <div className="wrap grid flex-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="flex flex-col items-start gap-7 lg:col-span-6">
+            <h2
+              id="cierre-h"
+              className="max-w-[14ch] text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:80%] sm:text-7xl"
+            >
+              Impostor abre en el navegador del celu
+            </h2>
+            <p className="max-w-[34rem] text-lg text-paper/75 sm:text-xl">
+              Sin cuenta y sin descarga: lo abrís, cargás los nombres y pasás el celu.
+            </p>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <a href={GAME_URL} className="btn btn--primary">
+                Jugar ahora
+              </a>
+              <a href={REPO_URL} className="btn btn--secondary">
+                Ver el código
+              </a>
+            </div>
           </div>
+          <Image
+            src={`${BASE}/icon.svg`}
+            alt=""
+            width={512}
+            height={512}
+            className="hidden w-full max-w-[360px] rounded-[3rem] lg:col-span-6 lg:col-start-7 lg:block"
+          />
         </div>
-        <div className="footer wrap mt-16 flex flex-col gap-4 border-t border-line py-8 text-chalk sm:flex-row sm:items-center sm:justify-between">
+        <div className="footer wrap mt-16 flex flex-col gap-x-8 gap-y-2 border-t border-line py-8 text-paper/75 sm:flex-row sm:items-center">
           <p>Proyecto de portfolio de Lorenzo Graizzaro.</p>
           <ul>
             <li>
