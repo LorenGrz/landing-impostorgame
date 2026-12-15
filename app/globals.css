@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens the taste kit (public/assets: motion.css, the iris-opens moment) reads, set to the game's palette. */
+:root {
+  --bg: #17130f;
+  --surface: #231e19;
+  --card: #231e19;
+  --ink: #f3ebdd;
+  --muted: #a69a8b;
+  --line: #3a332c;
+  --line-strong: #5a5047;
+  --accent: #ff5a47;
+  --action: #f3ebdd;
+  --action-ink: #17130f;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --s-2: 8px;
+  --r-btn: 1rem;
+  --r-lg: 1.75rem;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-padding-top: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* One page width and one gutter, so every section shares its left and right edges. */
+  .wrap {
+    @apply relative z-[1] mx-auto w-full max-w-[1200px] px-5 sm:px-12;
+  }
+
+  /* One section per screen at desktop; on a phone a section grows with what it holds. */
+  .section {
+    @apply relative flex min-h-[100lvh] flex-col pb-12 pt-24 lg:min-h-[100svh] lg:pb-24 lg:pt-[120px];
+  }
+
+  /* The game's button pair: paper on night for the main action, an outline for the rest.
+     motion.css owns their hover, press and transform. */
+  .btn {
+    @apply inline-flex h-14 items-center justify-center rounded-2xl px-6 text-lg font-semibold;
+  }
+  .btn--primary {
+    @apply bg-paper text-night;
+  }
+  .btn--secondary {
+    @apply border border-line text-paper;
+  }
+
+  /* A phone screen: the game's own screenshot, rounded like the device. */
+  .phone {
+    @apply overflow-hidden rounded-[2rem] bg-night shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] ring-1 ring-line;
+  }
+}
