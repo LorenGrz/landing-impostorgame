@@ -24,8 +24,8 @@ describes the game with real screenshots and links to the live game and its repo
 | `components/Phone.tsx` | One framed screenshot from `public/screens` |
 | `components/KitLoader.tsx` | Loads the kit's `motion.js` and moments loader after hydration |
 | `lib/base.ts` | `BASE` (the Pages basePath for plain `public/` URLs) and the outside URLs |
-| `public/screens/*.webp` | Real screenshots of the live game at 390x844 (2x), captured by walking rounds in headless Chrome |
-| `public/og.jpg` | Open Graph image: three screenshots side by side, 1200x630 |
+| `public/screens/*.webp` | Real screenshots of the live game at 390x844 (2x), captured on 2026-12-16 with puppeteer-core and Chrome by walking two rounds (generic names `Jugador N`, Picante left out of the drawn words). Hero: `pass`, `impostor`. Steps: `setup` (Ajustes), `crew` (held card), `vote`. Features: `themes` (16 themes open), `install`. Capturas: `random`, `similar`, `running`, `reveal2` (a round with two impostors) |
+| `public/og.jpg` | Open Graph image: three of the same captures side by side (closed card, impostor card, the final with the winner), 1200x630 |
 | `public/icon.svg`, `public/icon-192.png` | The game's own icon |
 | `public/assets/` | Unchanged copies of the taste skill's motion layer and the iris-opens moment. Never edit them: the taste gate fails an edited kit file |
 | `tailwind.config.ts` | The game's palette (`night`, `table`, `line`, `paper`, `chalk`, `coral`, `sage`), copied by hand from the game's `app/globals.css` |
@@ -57,7 +57,8 @@ npm run lint
   for short labels) so it keeps 7:1 contrast on `night`.
 - Copy in rioplatense Spanish (vos, tenés). Every fact comes from the game's README or its screens:
   no invented players, ratings, downloads or quotes.
-- Screenshots: real captures of the live game, WebP, with real `alt` text and no captions.
+- Screenshots: real captures of the live game, WebP, with real `alt` text and no captions. No HTML mocks
+  of the game's UI. When the game changes a screen, recapture it instead of keeping the old one.
 - Motion follows the taste skill: the hero enters once (`data-enter`), the kit's hover and press layer
   on `.btn` and links, and one moment (`iris-opens` on `#capturas`). Page CSS never sets a `.btn`'s
   `transform` or `transition`.

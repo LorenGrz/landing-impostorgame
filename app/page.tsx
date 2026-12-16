@@ -9,26 +9,26 @@ import { BASE, GAME_URL, PORTFOLIO_URL, REPO_URL } from '../lib/base';
   being revealed.
 */
 
-const FACTS = ['De 3 a 20 jugadores', '15 temáticas', 'Más de mil palabras', 'Anda sin internet'];
+const FACTS = ['De 3 a 20 jugadores', '16 temáticas', 'Más de mil palabras', 'Anda sin internet'];
 
 const STEPS = [
   {
     title: 'Armá la ronda',
     body: 'Cargá los jugadores en el orden en que están sentados y elegí temáticas, impostores y pista.',
     shot: 'setup',
-    alt: 'Pantalla de setup de Impostor con cuatro jugadores en lista, el selector de impostores y el botón Jugar.',
+    alt: 'Pantalla de Ajustes de Impostor con cuatro jugadores en lista, el selector de impostores, las temáticas y el botón Jugar.',
   },
   {
     title: 'Pasá el celu',
     body: 'Cada uno mantiene apretada la carta para ver su palabra. El impostor ve otra cosa.',
     shot: 'crew',
-    alt: 'Carta abierta en verde agua con la palabra secreta Nudillos, mientras se la mantiene apretada.',
+    alt: 'Carta abierta en verde agua con la palabra secreta Sábana, mientras se la mantiene apretada.',
   },
   {
-    title: 'Debatan y revelen',
-    body: 'Cada uno dice una palabra relacionada, votan señalando a la vez y revelan al impostor.',
-    shot: 'reveal',
-    alt: 'Pantalla final: el impostor era Jugador 2, la palabra era Nudillos y su pista, Puerta.',
+    title: 'Debatan y voten',
+    body: 'Cada uno dice una palabra relacionada, votan señalando a la vez y la app dice si el más votado era impostor.',
+    shot: 'vote',
+    alt: 'Pantalla de votación: ¿A quién votaron?, con Jugador 1 elegido y el botón Mantené para eliminar a Jugador 1.',
   },
 ];
 
@@ -43,7 +43,7 @@ const FEATURES = [
   },
   {
     title: 'No repite palabras',
-    body: 'Más de mil palabras cotidianas en 15 temáticas, una de IT para programadores.',
+    body: 'Más de mil palabras cotidianas en 16 temáticas, una de IT para programadores.',
   },
   {
     title: 'Muestra la palabra solo apretando',
@@ -55,26 +55,26 @@ const FEATURES = [
   },
   {
     title: 'Se instala y anda sin internet',
-    body: 'Se instala desde el setup y funciona offline desde la segunda visita.',
+    body: 'Se instala desde Ajustes y funciona offline después de la primera visita.',
   },
 ];
 
 const GALLERY = [
   {
     shot: 'random',
-    alt: 'Selector de impostores en Al azar: nadie sabe cuántos hay, entre 1 y 2.',
+    alt: 'Selector de impostores en Al azar con cinco jugadores: el número queda en signo de pregunta.',
   },
   {
     shot: 'similar',
-    alt: 'Carta de Jugador 4, uno de los impostores, con la pista Parecida: ve la palabra Ushuaia y no sabe que es impostor.',
+    alt: 'Carta de Jugador 4, uno de los impostores, con la pista Parecida: ve la palabra Coyote y no sabe que es impostor.',
   },
   {
     shot: 'running',
-    alt: 'Debate en curso: empieza Jugador 2 y el timer marca 2:55.',
+    alt: 'Debate en curso después de sacar a un impostor: empieza Jugador 1 y el timer marca 2:55.',
   },
   {
     shot: 'reveal2',
-    alt: 'Revelación con dos impostores, Jugador 1 y Jugador 4: la palabra era El Calafate y la de ellos, Ushuaia.',
+    alt: 'Final con dos impostores, Jugador 2 y Jugador 4: ganaron los civiles, la palabra era Hiena y la de ellos, Coyote.',
   },
 ];
 
@@ -152,7 +152,7 @@ export default function Home() {
                 preload
                 sizes="(min-width: 1024px) 260px, 44vw"
                 className="hidden w-[44%] max-w-[260px] sm:block"
-                alt="Carta abierta en coral: Sos el impostor, con la pista Puerta."
+                alt="Carta abierta en coral: Sos el impostor, con la pista Fantasma."
               />
             </div>
           </div>
@@ -209,13 +209,13 @@ export default function Home() {
                 shot="themes"
                 sizes="(min-width: 1024px) 260px, 45vw"
                 className="w-1/2 max-w-[260px]"
-                alt="Setup de Impostor con las 15 temáticas como botones y los cuatro tipos de pista del impostor."
+                alt="Ajustes de Impostor con las 16 temáticas desplegadas y los cuatro tipos de pista del impostor."
               />
               <Phone
                 shot="install"
                 sizes="(min-width: 1024px) 260px, 45vw"
                 className="w-1/2 max-w-[260px]"
-                alt="Final del setup: 3 minutos para debatir, el interruptor de sonido y vibración y el botón Instalar como app."
+                alt="Final de los Ajustes: 3 minutos para debatir, el interruptor de sonido y vibración y el botón Instalar como app."
               />
             </div>
           </div>

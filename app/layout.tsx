@@ -13,7 +13,7 @@ const bricolage = Bricolage_Grotesque({
 
 const title = 'Impostor, juego de grupo con un solo celular';
 const description =
-  'El juego del impostor para jugar en grupo pasando un solo celular: de 3 a 20 jugadores, 15 temáticas, cuatro tipos de pista y timer de debate.';
+  'El juego del impostor para jugar en grupo pasando un solo celular: de 3 a 20 jugadores, 16 temáticas, cuatro tipos de pista, timer de debate y votación.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}og.jpg`,
         width: 1200,
         height: 630,
-        alt: 'Tres pantallas de Impostor: la carta cerrada, la carta del impostor y la revelación.',
+        alt: 'Tres pantallas de Impostor: la carta cerrada, la carta del impostor y el final con los civiles ganadores.',
       },
     ],
   },
